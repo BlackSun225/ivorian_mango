@@ -720,12 +720,12 @@ html[data-lang="en"] .owner-wrap .fr,html:not([data-lang="en"]) .owner-wrap .en{
 
         <!-- labels -->
         <g class="lbl" id="lb0">
-          <circle cx="470" cy="250" r="5"/><path d="M470 250 L540 196 L556 196"/><text class="t fr" x="562" y="192">MANGUE KENT</text><text class="t en" x="562" y="192">KENT MANGO</text><text class="s fr" x="562" y="214">500 à 800 g · 4 à 5 mois</text><text class="s en" x="562" y="214">500 to 800 g · 4 to 5 months</text>
+          <circle cx="462" cy="258" r="5"/><path d="M462 258 L540 196 L556 196"/><text class="t fr" x="562" y="192">MANGUE KENT</text><text class="t en" x="562" y="192">KENT MANGO</text><text class="s fr" x="562" y="214">500 à 800 g · 4 à 5 mois</text><text class="s en" x="562" y="214">500 to 800 g · 4 to 5 months</text>
           <circle cx="318" cy="520" r="5"/><path d="M318 520 L250 600 L226 600"/><text class="t fr" x="220" y="596" text-anchor="end">PEAU LISSE</text><text class="t en" x="220" y="596" text-anchor="end">SMOOTH SKIN</text><text class="s fr" x="220" y="618" text-anchor="end">verte, rougit au soleil</text><text class="s en" x="220" y="618" text-anchor="end">green, blushes in the sun</text>
         </g>
         <g class="lbl" id="lb1" opacity="0">
           <circle cx="215" cy="400" r="5"/><path d="M215 400 L300 190 L40 190"/><text class="t fr" x="40" y="182">NOYAU</text><text class="t en" x="40" y="182">STONE</text><text class="s fr" x="40" y="204">plat et fibreux, il reste entier</text><text class="s en" x="40" y="204">flat and fibrous, it stays whole</text>
-          <circle cx="655" cy="455" r="5"/><path d="M655 455 L520 650 L460 650"/><text class="t fr" x="454" y="646" text-anchor="end">CHAIR</text><text class="t en" x="454" y="646" text-anchor="end">FLESH</text><text class="s fr" x="454" y="668" text-anchor="end">fondante, presque sans fibres</text><text class="s en" x="454" y="668" text-anchor="end">melting, almost fibreless</text>
+          <circle cx="643" cy="455" r="5"/><path d="M643 455 L520 650 L460 650"/><text class="t fr" x="454" y="646" text-anchor="end">CHAIR</text><text class="t en" x="454" y="646" text-anchor="end">FLESH</text><text class="s fr" x="454" y="668" text-anchor="end">fondante, presque sans fibres</text><text class="s en" x="454" y="668" text-anchor="end">melting, almost fibreless</text>
         </g>
         <g class="lbl" id="lb3" opacity="0">
           <g class="ring"><circle cx="0" cy="0" r="4"/><path/><text class="t fr">PEAU</text><text class="t en">SKIN</text><text class="s fr">l'épicarpe, fin et cireux</text><text class="s en">the epicarp, thin and waxy</text></g>
@@ -1057,9 +1057,9 @@ const lang=()=>document.documentElement.getAttribute('data-lang')==='en'?'en':'f
    ========================================================= */
 // Kent profile: plump and egg-shaped, broad rounded shoulders at the stalk end, the widest point a little above the middle,
 // a rounder, slightly narrower apex (superellipse halves, sampled into a smooth spline)
-const Y0=-150, Y1=150, RMAX=126, EB=.9, YC=-14;   // EB: depth of the cross-section / its width (a Kent is almost round in section)
+const Y0=-150, Y1=150, RMAX=116, EB=.9, YC=-14;   // EB: depth of the cross-section / its width (a Kent is almost round in section)
 const PROF=[];for(let i=0;i<=40;i++){const y=Y0+(Y1-Y0)*(1-Math.cos(Math.PI*i/40))/2;
-  const up=y<YC, u=Math.min(1,up?(YC-y)/(YC-Y0):(y-YC)/(Y1-YC)), n=up?2.15:1.95;
+  const up=y<YC, u=Math.min(1,up?(YC-y)/(YC-Y0):(y-YC)/(Y1-YC)), n=up?2.2:2.02;
   PROF.push([y,i===0||i===40?0:RMAX*Math.pow(Math.max(0,1-Math.pow(u,n)),1/n)])}
 function Rof(y){
   if(y<=Y0||y>=Y1) return 0;
@@ -1070,7 +1070,7 @@ function Rof(y){
   return Math.max(0,(2*t3-3*t2+1)*p1[1]+(t3-2*t2+t)*m1+(-2*t3+3*t2)*p2[1]+(t3-t2)*m2);
 }
 // the axis leans: the shoulder bulges on one side near the stalk, the belly on the other lower down (a lopsided Kent)
-const Cof=y=>{const t=(y-Y0)/(Y1-Y0);return 15*Math.sin(Math.PI*t)*Math.cos(Math.PI*t*1.2)+5*Math.sin(Math.PI*t)*Math.sin(Math.PI*t)};
+const Cof=y=>{const t=(y-Y0)/(Y1-Y0);return 6*Math.sin(Math.PI*t)*Math.cos(Math.PI*t*1.2)+2.5*Math.sin(Math.PI*t)*Math.sin(Math.PI*t)};
 const NSAMP=64, YS=[], RS=[], CS=[];
 for(let k=0;k<NSAMP;k++){const y=Y0+(Y1-Y0)*(1-Math.cos(Math.PI*k/(NSAMP-1)))/2;YS.push(y);RS.push(Rof(y));CS.push(Cof(y))}
 // outline seen at yaw th: x = c·cosθ ± R·√(cos²θ + EB²·sin²θ)
@@ -1091,20 +1091,20 @@ function proj(p,y,R,C,th){
 }
 // colour patches: soft blobs blended by one blur; the red blush sits on one cheek and over the shoulder
 const PATCH=[];(function(){const r=rng(11);
-  const add=(n,p0,pw,y0,y1,s0,s1,col,o)=>{for(let i=0;i<n;i++){const y=y0+r()*(y1-y0),R=Rof(y);PATCH.push({p:p0+(r()-.5)*pw,y,R,C:Cof(y),s:s0+r()*(s1-s0),col,o:o*(.7+r()*.3)})}};
-  add(16,Math.PI*.95,1.6,-40,120,34,52,'#7d9c2c',.85);      // green, mostly on the shaded cheek and the lower belly
-  add(10,Math.PI*1.25,1.2,30,135,26,40,'#5f8424',.7);
-  add(14,.15,2.2,-60,110,30,46,'#f39228',.75);              // warm orange-yellow
-  add(18,-.35,1.7,-140,40,30,50,'#cf3226',.85);             // the red blush: shoulder and sunny cheek
-  add(10,-.6,1.1,-130,-20,24,36,'#a8201e',.7);
+  const add=(n,p0,pw,y0,y1,s0,s1,col,o)=>{for(let i=0;i<n;i++){const y=y0+r()*(y1-y0),R=Rof(y);PATCH.push({p:p0+(r()-.5)*pw,y,R,C:Cof(y),s:s0+r()*(s1-s0),col,o:o*(.75+r()*.25)})}};
+  add(9,Math.PI*1.05,1.9,10,140,46,66,'#7f9e2e',.85);       // green: the shaded cheek and the apex
+  add(5,Math.PI*.7,1.0,60,140,40,56,'#9aae38',.7);
+  add(8,.5,2.6,-40,125,44,62,'#f6a12c',.7);                 // warm orange-yellow in the middle
+  add(10,-.3,2.1,-150,30,46,66,'#d6392a',.88);              // the red blush: shoulder and sunny cheek
+  add(6,-.45,1.3,-150,-40,36,52,'#b3241f',.75);
 })();
 // pale lenticels, distributed by surface area
-const SPK=[];(function(){const r=rng(7);while(SPK.length<300){const y=Y0+14+r()*(Y1-Y0-28),R=Rof(y);if(r()>R/RMAX)continue;SPK.push({p:r()*TAU,y,R,C:Cof(y),r:.7+r()*1,o:.25+r()*.4})}})();
+const SPK=[];(function(){const r=rng(7);while(SPK.length<850){const y=Y0+12+r()*(Y1-Y0-24),R=Rof(y);if(r()>R/RMAX)continue;SPK.push({p:r()*TAU,y,R,C:Cof(y),r:.45+r()*.6,o:.3+r()*.4})}})();
 
 /* ---- the light: fixed in screen space, the shading follows the outline row by row (wrapped Lambert, reflected
    light on the far edge, darker limb), plus slope light, a warm tint at the shoulder, a highlight band, a glint,
    a rim light and a dark collar at the stalk ---- */
-const KP={light:'#e9cf5c',mid:'#86a02e',core:'#26330a',shadow:'#364a10',reflect:'#6a7a22',rim:'#efe6a0',spec:'#fffbea'};
+const KP={light:'#ffd65e',mid:'#ee9a2c',core:'#4a1708',shadow:'#6a240e',reflect:'#b8582a',rim:'#ffe6a2',spec:'#fffbea'};
 const LV=(()=>{const v=[-.55,-.45,.7],n=Math.hypot(...v);return v.map(x=>x/n)})(), LD=Math.hypot(LV[0],LV[2]);
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const toHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
@@ -1114,7 +1114,7 @@ const litAt=s=>{const z=Math.sqrt(Math.max(0,1-s*s)),d=(s*LV[0]+z*LV[2])/LD;retu
 function shadeAt(s){                         // skin colour at x = c + s·h (s from -1 to 1 across the outline)
   const {z,d,lit}=litAt(s);
   let c=lit<.38?mixC(KP.core,KP.mid,smoothK(lit/.38)):mixC(KP.mid,KP.light,Math.pow((lit-.38)/.62,.9));
-  if(d<0) c=mixC(c,KP.reflect,smoothK((-d-.12)/.5)*.75);
+  if(d<0) c=mixC(c,KP.reflect,smoothK((-d-.12)/.5)*.4);
   return mixC(c,KP.shadow,Math.pow(1-z,2.4)*.35);
 }
 const NSTR=40, STR=[...Array(NSTR)].map((_,i)=>{const a=-HALF+Math.PI*i/NSTR,b=-HALF+Math.PI*(i+1)/NSTR,m=Math.sin((a+b)/2);
@@ -1140,7 +1140,7 @@ const KGY=Y0+(YC-Y0)*.62, KGK=YS.findIndex(y=>y>=KGY);   // height of the glint
   mk('linearGradient',Object.assign({id:'kSlopeD'},U),sd);
   mk('linearGradient',Object.assign({id:'kTint'},U),[[0,'#b8261c',.5],[.28,'#c9401e',.18],[.55,'#d8701e',0]]);
   const ym=(YC-Y0)/(Y1-Y0);
-  mk('linearGradient',Object.assign({id:'kHi'},U),[[0,KP.spec,0],[Math.max(.05,ym-.45),KP.spec,.35],[ym-.08,KP.spec,1],[Math.min(.97,ym+.25),KP.spec,.4],[1,KP.spec,0]]);
+  mk('linearGradient',Object.assign({id:'kHi'},U),[[0,KP.spec,0],[Math.max(.04,ym-.36),KP.spec,.15],[ym-.14,KP.spec,1],[ym+.08,KP.spec,.45],[Math.min(.96,ym+.3),KP.spec,0],[1,KP.spec,0]]);   // a sheen on the shoulder, not a stripe
   mk('radialGradient',{id:'kAO',gradientUnits:'userSpaceOnUse',cx:0,cy:Y0,r:RMAX*.55},[[0,KP.core,.6],[1,KP.core,0]]);
   mk('radialGradient',{id:'kBottom',gradientUnits:'userSpaceOnUse',cx:0,cy:Y1+10,r:(Y1-Y0)*.5},[[0,KP.core,.45],[1,KP.core,0]]);
   // inside: flesh lit like a solid, the fibrous stone, its hollow
@@ -1208,10 +1208,10 @@ function makePod(parent,{halves=false,stub=true}={}){
   el('rect',{x:-170,y:-160,width:340,height:320,fill:'url(#kTint)'},cg);                            // warm at the shoulder
   const pg=el('g',{filter:'url(#fBlur20)'},cg);
   const blobs=PATCH.map(q=>el('ellipse',{fill:q.col,rx:0,ry:0},pg));
-  const shG=el('g',{filter:'url(#fBlur3)'},cg), shEls=STR.map(q=>el('path',{fill:KP.core,opacity:(q.dark*.34).toFixed(3)},shG));   // the same light falls on the blush
+  const shG=el('g',{filter:'url(#fBlur3)'},cg), shEls=STR.map(q=>el('path',{fill:KP.core,opacity:(q.dark*.42).toFixed(3)},shG));   // the same light falls on the blush
   const ldG=el('g',{fill:'#fff3b8'},cg);
   const ld=SPK.map(()=>el('ellipse',{rx:0,ry:0},ldG));
-  const hiP=el('path',{fill:'url(#kHi)',opacity:.33,filter:'url(#fBlur8)'},cg);                    // waxy highlight band
+  const hiP=el('path',{fill:'url(#kHi)',opacity:.3,filter:'url(#fBlur8)'},cg);                    // waxy highlight band
   const glint=el('ellipse',{fill:KP.spec,opacity:.4,rx:4.5,ry:11,filter:'url(#fSoft)'},cg);
   const rimL=el('path',{fill:KP.rim,opacity:.22,filter:'url(#fSoft)'},cg);                           // rim light on the shadow edge
   el('rect',{x:-170,y:-160,width:340,height:320,fill:'url(#kAO)'},cg);                              // dark collar under the stalk
@@ -1234,7 +1234,7 @@ function makePod(parent,{halves=false,stub=true}={}){
       const mine=PATCH.map(q=>({q,e:el('ellipse',{fill:q.col,rx:0,ry:0},hpg)}));
       el('rect',{x:-150,y:-160,width:300,height:320,fill:'url(#gPodShadeU)'},sg);
       const face=el('g',{},hg);
-      el('path',{d:FACE_D,fill:'#7a8a26',transform:'scale(.97 .99)'},face);                            // the thin skin at the rim
+      el('path',{d:FACE_D,fill:'#b8521c',transform:'scale(.97 .99)'},face);                            // the thin skin at the rim
       el('path',{d:FACE_D,fill:'#f6b02e',transform:'scale(.95 .975)'},face);
       el('path',{d:FACE_D,fill:'url(#kFlesh)',transform:'scale(.935 .965)'},face);                    // flesh, darker near the stone
       const fr=rng(side<0?21:22), fib=el('g',{fill:'none','stroke-linecap':'round','clip-path':'url(#cKFace)'},face);
@@ -1254,7 +1254,7 @@ function makePod(parent,{halves=false,stub=true}={}){
     if(last===th) return; last=th;
     const sil=outline(th); body.setAttribute('d',sil); cpp.setAttribute('d',sil);
     STR.forEach((q,i)=>{stEls[i].setAttribute('d',bandAt(th,q.a,q.b));shEls[i].setAttribute('d',bandAt(th,q.a,q.b0))});   // shadow strips must not overlap (seams)
-    hiP.setAttribute('d',bandAt(th,-SHX-.17,-SHX+.1)); rimL.setAttribute('d',bandAt(th,.955,1));
+    hiP.setAttribute('d',bandAt(th,-SHX-.22,-SHX+.14)); rimL.setAttribute('d',bandAt(th,.955,1));
     {const c=Math.cos(th),sn=Math.sin(th),W=Math.sqrt(c*c+EB*EB*sn*sn),gx=CS[KGK]*c-(SHX+.06)*RS[KGK]*W;
      glint.setAttribute('cx',f1(gx));glint.setAttribute('cy',f1(KGY));glint.setAttribute('transform',`rotate(12 ${f1(gx)} ${f1(KGY)})`)}
     PATCH.forEach((q,i)=>{const [x,v]=proj(q.p,q.y,q.R,q.C,th),e=blobs[i];
