@@ -14,7 +14,7 @@ Run the `scp` commands from the root of this repository on your computer.
 | Local file | On the server |
 |---|---|
 | `3D/index.html` | `/var/www/ivorianmango3d/index.html` |
-| `3D/images/` (11 photos + share image + `CREDITS.md`) | `/var/www/ivorianmango3d/images/` |
+| `3D/images/` (11 photos, the share image and `CREDITS.md`) | `/var/www/ivorianmango3d/images/` |
 | `3D/deploy/ivorianmango3d.maisondoudjo.com.conf` | `/etc/nginx/conf.d/ivorianmango3d.maisondoudjo.com.conf` |
 
 `README.md` and `DEPLOY.md` stay on your computer. The nginx config also
@@ -87,7 +87,7 @@ answers on **http://ivorianmango3d.maisondoudjo.com**.
 What the config does:
 
 - serves `/var/www/ivorianmango3d` for `ivorianmango3d.maisondoudjo.com` only;
-- compresses the page (about 221 KB → 82 KB);
+- compresses the page (about 209 KB → 74 KB);
 - tells browsers to re-check `index.html` on every visit, so updates show at once, and to keep the
   photos for 30 days;
 - adds basic security headers;
@@ -146,7 +146,7 @@ or re-run step 5 after replacing it.
 |---|---|
 | `403 Forbidden` | nginx can't read the files: rerun the `chmod` command of step 3. |
 | `404 Not Found` on the home page | `index.html` isn't in `/var/www/ivorianmango3d/`: check with `ssh <user>@<vps-ip> 'ls -l /var/www/ivorianmango3d'`. |
-| Photos missing on the product cards | the `images/` folder wasn't uploaded, or was uploaded inside another folder (it must be `/var/www/ivorianmango3d/images/espresso.jpg`, not `…/images/images/…`). |
+| Photos missing on the product cards | the `images/` folder wasn't uploaded, or was uploaded inside another folder (it must be `/var/www/ivorianmango3d/images/achard.jpg`, not `…/images/images/…`). |
 | The default nginx page shows instead of the site | the DNS points elsewhere, or `server_name` doesn't match: check the record of step 1 and `sudo nginx -T \| grep ivorianmango3d`. |
 | Certbot fails ("Timeout during connect", "NXDOMAIN") | the DNS doesn't resolve yet, or port 80 is closed: wait for DNS, then open the firewall (step 2). |
 | `scp: Permission denied` | the web folder isn't owned by your user: rerun the `chown` command of step 2. |
