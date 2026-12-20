@@ -1380,6 +1380,15 @@ function fitOutro(){const e=document.querySelector("#outro .big");if(!e)return;
   const w=s.getBoundingClientRect().width, W=e.clientWidth, fs=parseFloat(getComputedStyle(e).fontSize);
   if(w>W){const n=fs*W/w*.97; n>=40?e.style.fontSize=n.toFixed(1)+"px":e.classList.remove("one")}}
 addEventListener("resize",fitOutro);document.fonts&&document.fonts.ready.then(fitOutro);
+// the big figures of the "chiffres" chapter: one size for all, shrunk until the widest fits its column
+// (measured with each counter's final value, so the size doesn't change while they count)
+function fitNums(){const ns=$$('.num .n');if(!ns.length)return;
+  ns.forEach(n=>n.style.fontSize="");
+  const keep=counters.map(c=>c.n.textContent);counters.forEach(c=>{c.n.textContent=fmt(c.end,c.dec)});
+  let k=1;ns.forEach(n=>{const w=n.scrollWidth,W=n.clientWidth;if(w>W)k=Math.min(k,W/w)});
+  counters.forEach((c,i)=>{c.n.textContent=keep[i]});
+  if(k<1){const fs=parseFloat(getComputedStyle(ns[0]).fontSize)*k*.97;ns.forEach(n=>{n.style.fontSize=fs.toFixed(1)+"px"})}}
+addEventListener("resize",fitNums);document.fonts&&document.fonts.ready.then(fitNums);
 function applyLang(l,refresh){
   const r=document.documentElement; r.setAttribute('data-lang',l); r.lang=l;
   try{localStorage.setItem('mangue-lang',l)}catch(e){}
@@ -1388,7 +1397,7 @@ function applyLang(l,refresh){
   $('meta[name="description"]').setAttribute('content',l==='fr'?"La mangue Kent de Côte d'Ivoire : origines, arbre, fruit, anatomie, composition, filière, export et dérivés.":"The Kent mango from Côte d'Ivoire: origins, tree, fruit, anatomy, composition, sector, export and derivatives.");
   counters.forEach(c=>{c.n.textContent=fmt(c.done?c.end:c.o.v,c.dec)});
   if(current>=0) $('#chapName').textContent=sections[current].dataset[l];
-  fitOutro();
+  fitOutro(); fitNums();
   if(refresh&&window.ScrollTrigger) requestAnimationFrame(()=>ScrollTrigger.refresh());
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.set,true)));
