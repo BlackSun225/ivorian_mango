@@ -269,7 +269,7 @@ section{position:relative;overflow-x:clip}
   display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
 .grade-band .eyebrow{color:#A9472B}
 .grade-band .big{font-family:var(--f-display);font-weight:500;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(84px,11vw,170px);line-height:.8;letter-spacing:-.04em;color:#6E3B4E;margin-top:10px;font-variant-numeric:lining-nums}
-.grade-band .big small{display:block;font-size:.16em;letter-spacing:.02em;font-style:italic;font-weight:400;color:#2A1610;margin-top:14px;line-height:1.2}
+.grade-band .big small{display:block;font-size:max(15px,.16em);letter-spacing:.02em;font-style:italic;font-weight:400;color:#2A1610;margin-top:14px;line-height:1.2}
 .grade-band p{font-size:16px;max-width:58ch}
 .cut{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
 .cut figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px var(--f-body);letter-spacing:.04em;text-align:center;width:74px}
@@ -1380,6 +1380,13 @@ function fitOutro(){const e=document.querySelector("#outro .big");if(!e)return;
   const w=s.getBoundingClientRect().width, W=e.clientWidth, fs=parseFloat(getComputedStyle(e).fontSize);
   if(w>W){const n=fs*W/w*.97; n>=40?e.style.fontSize=n.toFixed(1)+"px":e.classList.remove("one")}}
 addEventListener("resize",fitOutro);document.fonts&&document.fonts.ready.then(fitOutro);
+// the big price in the process chapter ("80 000 FCFA"): shrunk until the number and its unit fit their column
+function fitBand(){const e=document.querySelector('.grade-band .big');if(!e)return;
+  e.style.fontSize="";const s=e.querySelector(document.documentElement.getAttribute("data-lang")==="en"?".en":".fr")||e;
+  const rg=document.createRange();rg.selectNodeContents(s);let r=0;for(const q of rg.getClientRects())r=Math.max(r,q.right);
+  const w=r-e.getBoundingClientRect().left,W=e.clientWidth;
+  if(w>W){e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*W/w*.97).toFixed(1)+"px"}}
+addEventListener("resize",fitBand);document.fonts&&document.fonts.ready.then(fitBand);
 // the big figures of the "chiffres" chapter: one size for all, shrunk until the widest fits its column
 // (measured with each counter's final value, so the size doesn't change while they count)
 function fitNums(){const ns=$$('.num .n');if(!ns.length)return;
@@ -1397,7 +1404,7 @@ function applyLang(l,refresh){
   $('meta[name="description"]').setAttribute('content',l==='fr'?"La mangue Kent de Côte d'Ivoire : origines, arbre, fruit, anatomie, composition, filière, export et dérivés.":"The Kent mango from Côte d'Ivoire: origins, tree, fruit, anatomy, composition, sector, export and derivatives.");
   counters.forEach(c=>{c.n.textContent=fmt(c.done?c.end:c.o.v,c.dec)});
   if(current>=0) $('#chapName').textContent=sections[current].dataset[l];
-  fitOutro(); fitNums();
+  fitOutro(); fitNums(); fitBand();
   if(refresh&&window.ScrollTrigger) requestAnimationFrame(()=>ScrollTrigger.refresh());
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.set,true)));

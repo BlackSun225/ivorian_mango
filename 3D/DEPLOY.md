@@ -133,6 +133,19 @@ scp 3D/index.html <user>@<vps-ip>:/var/www/ivorianmango3d/
 scp -r 3D/images <user>@<vps-ip>:/var/www/ivorianmango3d/
 ```
 
+After every upload, make the new files readable by nginx. A file copied with private permissions
+(often `600`) is refused with **403 Forbidden**: the page loads but the card photos stay blank.
+
+```bash
+ssh <user>@<vps-ip> 'chmod -R u=rwX,go=rX /var/www/ivorianmango3d'
+```
+
+Then check that a photo is served (expect `200` and `content-type: image/jpeg`):
+
+```bash
+curl -I https://ivorianmango3d.maisondoudjo.com/images/share.jpg
+```
+
 If you replace a photo but keep its file name, browsers that already cached it may show the old one
 for up to 30 days. Give the new photo a new file name (and update `index.html`) to avoid that.
 
@@ -144,7 +157,7 @@ or re-run step 5 after replacing it.
 
 | Symptom | Likely cause and fix |
 |---|---|
-| `403 Forbidden` | nginx can't read the files: rerun the `chmod` command of step 3. |
+| `403 Forbidden`, or the page loads but the card photos stay blank | nginx can't read the files: rerun the `chmod` command of step 3. For the photos, check one with `curl -I https://ivorianmango3d.maisondoudjo.com/images/share.jpg`: `403` means they were uploaded with private permissions. |
 | `404 Not Found` on the home page | `index.html` isn't in `/var/www/ivorianmango3d/`: check with `ssh <user>@<vps-ip> 'ls -l /var/www/ivorianmango3d'`. |
 | Photos missing on the product cards | the `images/` folder wasn't uploaded, or was uploaded inside another folder (it must be `/var/www/ivorianmango3d/images/achard.jpg`, not `…/images/images/…`). |
 | The default nginx page shows instead of the site | the DNS points elsewhere, or `server_name` doesn't match: check the record of step 1 and `sudo nginx -T \| grep ivorianmango3d`. |

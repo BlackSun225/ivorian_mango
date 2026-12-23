@@ -135,6 +135,13 @@ Upload the page again. nginx does not need a reload for content changes.
 scp landing/index.html <user>@<vps-ip>:/var/www/ivorianmango/
 ```
 
+After every upload, make the new files readable by nginx. A file copied with private permissions
+(often `600`) is refused with **403 Forbidden**: the page loads with missing parts.
+
+```bash
+ssh <user>@<vps-ip> 'chmod -R u=rwX,go=rX /var/www/ivorianmango'
+```
+
 If you change the nginx config, upload it again with step 4. Certbot's HTTPS lines are in the server's
 copy of the file, so edit that copy on the server (`sudo nano /etc/nginx/conf.d/ivorianmango.maisondoudjo.com.conf`),
 or re-run step 5 after replacing it.
@@ -143,7 +150,7 @@ or re-run step 5 after replacing it.
 
 | Symptom | Likely cause and fix |
 |---|---|
-| `403 Forbidden` | nginx can't read the file: rerun the `chmod` command of step 3. |
+| `403 Forbidden` | nginx can't read the file: rerun the `chmod` command of step 3 (also after each update). |
 | `404 Not Found` on the home page | `index.html` isn't in `/var/www/ivorianmango/`: check with `ssh <user>@<vps-ip> 'ls -l /var/www/ivorianmango'`. |
 | The default nginx page shows instead of the site | the DNS points elsewhere, or `server_name` doesn't match: check the record of step 1 and `sudo nginx -T \| grep ivorianmango`. |
 | Certbot fails ("Timeout during connect", "NXDOMAIN") | the DNS doesn't resolve yet, or port 80 is closed: wait for DNS, then open the firewall (step 2). |
