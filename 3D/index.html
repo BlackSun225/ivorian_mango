@@ -451,6 +451,23 @@ html[data-lang="en"] .owner-wrap .fr,html:not([data-lang="en"]) .owner-wrap .en{
 @media (prefers-reduced-motion: reduce){
   .grain,.sw,.dapple{animation:none}
 }
+
+/* audience measurement consent (Microsoft Clarity loads only after "Accept") */
+.consent{position:fixed;left:var(--gutter);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(400px,calc(100% - var(--gutter) - var(--gutter-r)));
+  background:#F3E6CC;color:#1C1712;border-radius:18px;padding:18px 18px 16px;box-shadow:0 18px 50px -18px rgba(0,0,0,.55),0 0 0 1px rgba(28,23,18,.08);
+  transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease,visibility 0s linear .45s}
+.consent.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.consent h2{font-size:22px;line-height:1;margin:0 0 8px;color:#1C1712}
+.consent p{font-size:14px;line-height:1.5;margin:0}
+.consent .more{background:none;border:0;padding:0;font:inherit;color:#8E3B22;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0;letter-spacing:0;text-transform:none}
+.consent .info{margin-top:8px;font-size:13px;opacity:.85}
+.consent .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.consent .row button{font:700 13px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:12px 18px;min-height:44px;cursor:pointer;border:1.5px solid #1C1712}
+.consent .yes{background:#1C1712;color:#F6EAD0}
+.consent .no{background:transparent;color:#1C1712}
+.consent button:focus-visible,.consent-open:focus-visible{outline:2px solid #C8202F;outline-offset:3px}
+.consent-open{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}
+@media (prefers-reduced-motion:reduce){.consent,.consent.on{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -1006,7 +1023,7 @@ html[data-lang="en"] .owner-wrap .fr,html:not([data-lang="en"]) .owner-wrap .en{
       <a href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels" target="_blank" rel="noopener"><span class="fr">FDA : apports journaliers de référence</span><span class="en">FDA: daily values</span></a>
     </div>
     <details class="credits"><summary><span class="fr">Crédits photos</span><span class="en">Photo credits</span></summary><ol><li><span class="fr">Mangue Kent</span><span class="en">Kent mango</span> · <a href="https://commons.wikimedia.org/wiki/File:American_Kent_Mango,_Kurigram,_Bangladesh.jpg" target="_blank" rel="noopener">Tanvir Rahat</a>, CC BY-SA 4.0</li><li><span class="fr">Jus de mangue</span><span class="en">Mango juice</span> · <a href="https://commons.wikimedia.org/wiki/File:Glass_of_Mango_Juice.jpg" target="_blank" rel="noopener">Lisa Pinehill</a>, CC BY-SA 2.0</li><li><span class="fr">Purée de mangue</span><span class="en">Mango purée</span> · <a href="https://commons.wikimedia.org/wiki/File:Mango_puree_and_poori.JPG" target="_blank" rel="noopener">Shobha Elizabeth John</a>, CC BY-SA 4.0</li><li><span class="fr">Sorbet à la mangue</span><span class="en">Mango sorbet</span> · <a href="https://commons.wikimedia.org/wiki/File:Alphonso_Mango_Sorbet_-_Sweet_Spot,_Eastbourne_2026-08-14.jpg" target="_blank" rel="noopener">Andy Li</a>, CC0</li><li><span class="fr">Achards de mangue</span><span class="en">Mango pickles</span> · <a href="https://commons.wikimedia.org/wiki/File:Mango_pickle.jpg" target="_blank" rel="noopener">Altamash Shaikh</a>, CC BY-SA 4.0</li><li><span class="fr">Chutney de mangue</span><span class="en">Mango chutney</span> · <a href="https://commons.wikimedia.org/wiki/File:Mango_Chutney_Sweet.JPG" target="_blank" rel="noopener">Kajori.p</a>, CC BY-SA 4.0</li><li><span class="fr">Mangue verte pimentée</span><span class="en">Spiced green mango</span> · <a href="https://commons.wikimedia.org/wiki/File:Raw_mango_slices_with_chilli_powder,_Mangaluru_2024.jpg" target="_blank" rel="noopener">Reema Jalihal</a>, CC BY-SA 4.0</li><li><span class="fr">Compost</span><span class="en">Compost</span> · <a href="https://commons.wikimedia.org/wiki/File:Harvesting_Black_Gold_(2215617366).jpg" target="_blank" rel="noopener">cogdogblog</a>, CC0</li></ol></details>
-    <footer><span class="foot-meta">Mangue Ivoire · Maison DOUDJO · <span class="fr">Chiffres 2025-2026</span><span class="en">Figures as of 2025-2026</span></span>
+    <footer><span class="foot-meta">Mangue Ivoire · Maison DOUDJO · <span class="fr">Chiffres 2025-2026</span><span class="en">Figures as of 2025-2026</span> · <button type="button" class="consent-open"><span class="fr">Statistiques de lecture</span><span class="en">Reading statistics</span></button></span>
       <div class="owner-wrap" data-email="yohananchris@outlook.com" data-page="Mangue Ivoire">
         <button type="button" class="owner" aria-expanded="false" aria-controls="ownerCard" aria-haspopup="dialog" aria-label="Contacter @BlackSun225" data-fr="Contacter @BlackSun225" data-en="Contact @BlackSun225">
           <span class="owner-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzIgMTMyIiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjEzMiI+PHRpdGxlPk1haXNvbiBET1VESk8gY2Fib3NzZSBtYXJrIGNvbG9yPC90aXRsZT48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2LjAwIDYuMDApIHNjYWxlKDEuMDAwMCkiPjxkZWZzPjxtYXNrIGlkPSJhbSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTEwIiB5PSItMTAiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTQwIj48cmVjdCB4PSItMTAiIHk9Ii0xMCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI2MiIgY3k9IjYwIiByPSIxNSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik02MiAzOCBMNjIgMzAgTTczIDQwLjk1IEw3NyAzNC4wMiBNODEuMDUgNDkgTDg3Ljk4IDQ1IE04NCA2MCBMOTIgNjAgTTgxLjA1IDcxIEw4Ny45OCA3NSBNNzMgNzkuMDUgTDc3IDg1Ljk4IE02MiA4MiBMNjIgOTAgTTUxIDc5LjA1IEw0NyA4NS45OCBNNDIuOTUgNzEgTDM2LjAyIDc1IE00MCA2MCBMMzIgNjAgTTQyLjk1IDQ5IEwzNi4wMiA0NSBNNTEgNDAuOTUgTDQ3IDM0LjAyIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9tYXNrPjwvZGVmcz48cGF0aCBkPSJNMjIgMTIgQzE2IDIgNCA0IDIgMTAgQzEwIDE1IDE4IDE1IDIyIDEyIFoiIGZpbGw9IiMyRDZBNEYiLz48cGF0aCBkPSJNMjIgMTIgSDUyIEM4OCAxMiAxMDQgMzggMTA0IDYwIEMxMDQgODIgODggMTA4IDUyIDEwOCBIMjIgWiIgZmlsbD0iI0Q2MjgzOSIgbWFzaz0idXJsKCNhbSkiLz48L2c+PC9zdmc+Cg==" alt="" width="28" height="28"></span>
@@ -2058,6 +2075,40 @@ theme();
       try{navigator.clipboard.writeText(EMAIL).then(ok,fallback)}catch(e){fallback()}
     });
   });
+})();
+</script>
+
+<aside class="consent" id="consent" role="region" aria-label="Votre lecture compte" data-fr="Votre lecture compte" data-en="Your reading matters">
+  <h2><span class="fr">Votre lecture compte</span><span class="en">Your reading matters</span></h2>
+  <p><span class="fr">Maison DOUDJO mesure anonymement la lecture de ses pages pour mieux raconter les filières ivoiriennes.</span><span class="en">Maison DOUDJO anonymously measures how its pages are read, to tell the story of Ivorian crops better.</span> <button type="button" class="more" id="consentMore" aria-expanded="false" aria-controls="consentInfo"><span class="fr">En savoir plus</span><span class="en">Learn more</span></button></p>
+  <p class="info" id="consentInfo" hidden><span class="fr">Ces statistiques de lecture (défilement, clics) sont réalisées avec Microsoft Clarity, uniquement si vous acceptez. Vous pouvez changer d'avis à tout moment depuis le bas de la page.</span><span class="en">These reading statistics (scrolling, clicks) are produced with Microsoft Clarity, only if you accept. You can change your mind at any time from the bottom of the page.</span></p>
+  <div class="row">
+    <button type="button" class="yes" id="consentYes"><span class="fr">Accepter</span><span class="en">Accept</span></button>
+    <button type="button" class="no" id="consentNo"><span class="fr">Refuser</span><span class="en">Decline</span></button>
+  </div>
+</aside>
+<script>
+/* Microsoft Clarity, only with consent. Acceptance is kept in this browser (localStorage); a refusal only until the tab is closed (sessionStorage), so the banner returns at the next visit. Changeable from the footer. */
+(function(){
+  var ID='100lnagnt04', KEY='clarity-consent', box=document.getElementById('consent');
+  function load(){
+    if(window.__clarityOn) return; window.__clarityOn=true;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",ID);
+    window.clarity('consent');
+  }
+  function save(v){try{if(v==='granted'){localStorage.setItem(KEY,v);sessionStorage.removeItem(KEY)}else{sessionStorage.setItem(KEY,v);localStorage.removeItem(KEY)}}catch(e){}}
+  function show(){box.classList.add('on')}
+  function hide(){box.classList.remove('on')}
+  var v=null, d=null; try{v=localStorage.getItem(KEY);d=sessionStorage.getItem(KEY)}catch(e){}
+  if(v==='granted') load(); else if(d!=='denied') setTimeout(show,1200);   // a refusal lasts until the tab is closed
+  document.getElementById('consentYes').addEventListener('click',function(){save('granted');hide();load()});
+  document.getElementById('consentNo').addEventListener('click',function(){save('denied');hide();
+    if(window.__clarityOn&&window.clarity) window.clarity('consent',false)});
+  var more=document.getElementById('consentMore'), info=document.getElementById('consentInfo');
+  more.addEventListener('click',function(){var o=info.hidden;info.hidden=!o;more.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',function(e){if(e.target.closest('.consent-open')){e.preventDefault();show();document.getElementById('consentYes').focus()}});
 })();
 </script>
 </body>
