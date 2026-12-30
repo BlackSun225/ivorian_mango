@@ -2096,16 +2096,19 @@ theme();
     (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",ID);
-    window.clarity('consent');
+    window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});   // reading statistics only, no advertising
   }
   function save(v){try{if(v==='granted'){localStorage.setItem(KEY,v);sessionStorage.removeItem(KEY)}else{sessionStorage.setItem(KEY,v);localStorage.removeItem(KEY)}}catch(e){}}
   function show(){box.classList.add('on')}
   function hide(){box.classList.remove('on')}
   var v=null, d=null; try{v=localStorage.getItem(KEY);d=sessionStorage.getItem(KEY)}catch(e){}
   if(v==='granted') load(); else if(d!=='denied') setTimeout(show,1200);   // a refusal lasts until the tab is closed
-  document.getElementById('consentYes').addEventListener('click',function(){save('granted');hide();load()});
+  document.getElementById('consentYes').addEventListener('click',function(){save('granted');hide();
+    if(window.__clarityOff){window.__clarityOff=false;window.__clarityOn=false;delete window.clarity}   // accepted again after a refusal: start afresh
+    load()});
   document.getElementById('consentNo').addEventListener('click',function(){save('denied');hide();
-    if(window.__clarityOn&&window.clarity) window.clarity('consent',false)});
+    if(window.__clarityOn&&window.clarity){window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});window.clarity('stop')   // erases the cookies, then stops recording
+      window.__clarityOff=true}});
   var more=document.getElementById('consentMore'), info=document.getElementById('consentInfo');
   more.addEventListener('click',function(){var o=info.hidden;info.hidden=!o;more.setAttribute('aria-expanded',String(o))});
   document.addEventListener('click',function(e){if(e.target.closest('.consent-open')){e.preventDefault();show();document.getElementById('consentYes').focus()}});
